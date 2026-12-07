@@ -42,10 +42,11 @@ Hugo automatically generates 720w, 900w, 1200w, and 1440w variants with proper `
 
 Each blog post gets a unique gradient OG image derived from its slug. Images are committed to `avatsav/static/og/` and served as static files — no generation happens in CI.
 
-Generate images for new posts:
+Generate images for new posts with Node.js 22+ and pnpm:
 
 ```bash
-npm run generate:og
+pnpm install --frozen-lockfile
+pnpm run generate:og
 ```
 
 This skips posts that already have an image. To regenerate a specific post's image, delete its PNG from `avatsav/static/og/` and re-run.

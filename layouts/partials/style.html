@@ -12,6 +12,15 @@
   }
 
   @font-face {
+    font-family: "Departure Mono";
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('{{ "fonts/departure-mono/DepartureMono-Regular.woff2" | relURL }}')
+      format("woff2");
+  }
+
+  @font-face {
     font-family: "JetBrains Mono";
     font-style: normal;
     font-weight: 400 600;
@@ -48,7 +57,8 @@
     --font-heading: var(--font-main);
     --font-title: var(--font-main);
     --title-letter-spacing: normal;
-    --font-mono: "JetBrains Mono", monospace;
+    --font-mono: "Departure Mono", monospace;
+    --font-code: "JetBrains Mono", monospace;
     --font-scale: 1.04em;
     --font-small: 0.9rem;
     --font-label: 0.75rem;
@@ -627,7 +637,7 @@
   /* ===== Code ===== */
   code,
   pre {
-    font-family: var(--font-mono);
+    font-family: var(--font-code);
     font-size: 0.875em;
   }
 

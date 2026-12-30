@@ -362,6 +362,7 @@
     flex-wrap: wrap;
     align-items: center;
     gap: 0.5rem var(--header-item-gap);
+    font-size: var(--font-label);
     padding-block: 1.375rem 1rem;
     border-block-end: 1px solid var(--border);
     border-image: var(--divider-image) 1;
@@ -370,7 +371,6 @@
   .site-title {
     color: var(--text-color);
     font-family: var(--font-mono);
-    font-size: 0.9rem;
     font-weight: 600;
     font-synthesis: none;
     letter-spacing: 0.15em;
@@ -392,7 +392,6 @@
     flex-wrap: wrap;
     align-items: center;
     gap: 0.35rem var(--header-item-gap);
-    font-size: 0.9rem;
   }
 
   .site-nav a {
@@ -400,11 +399,6 @@
   }
 
   @media (max-width: 360px) {
-    .site-title,
-    .site-nav {
-      font-size: 0.8rem;
-    }
-
     .site-title {
       letter-spacing: 0.1em;
     }

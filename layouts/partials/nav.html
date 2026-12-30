@@ -1,3 +1,6 @@
 {{ range .Site.Menus.main }}
-  <a class="no-arrow" href="{{ .URL }}">{{ .Name }}</a>
+  <span class="site-nav-item">
+    <span class="sep" aria-hidden="true">//</span>
+    <a class="no-arrow" href="{{ .URL }}">{{ .Name }}</a>
+  </span>
 {{ end }}

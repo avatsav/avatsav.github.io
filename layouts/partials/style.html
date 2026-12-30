@@ -4,6 +4,24 @@
 <style>
   /* ===== Self-hosted Fonts ===== */
   @font-face {
+    font-family: "Newsreader";
+    font-style: normal;
+    font-weight: 200 800;
+    font-display: swap;
+    src: url('{{ "fonts/newsreader/newsreader-latin-standard-normal.woff2" | relURL }}')
+      format("woff2");
+  }
+
+  @font-face {
+    font-family: "Newsreader";
+    font-style: italic;
+    font-weight: 200 800;
+    font-display: swap;
+    src: url('{{ "fonts/newsreader/newsreader-latin-standard-italic.woff2" | relURL }}')
+      format("woff2");
+  }
+
+  @font-face {
     font-family: "Allo";
     font-style: normal;
     font-weight: 100 900;
@@ -53,13 +71,13 @@
     --radius-card: 10px;
 
     /* Typography */
-    --font-main: "Allo", system-ui, sans-serif;
-    --font-heading: var(--font-main);
-    --font-title: var(--font-main);
+    --font-main: "Newsreader", Georgia, serif;
+    --font-heading: "Allo", system-ui, sans-serif;
+    --font-title: var(--font-heading);
     --title-letter-spacing: normal;
     --font-mono: "Departure Mono", monospace;
     --font-code: "JetBrains Mono", monospace;
-    --font-scale: 1.04em;
+    --font-scale: 1.125em;
     --font-small: 0.9rem;
     --font-label: 0.75rem;
 
@@ -221,7 +239,7 @@
   /* Use Allo's native U+2197 glyph for external links. */
   a[href^="http"]::after {
     content: "\2197";
-    font-family: var(--font-main);
+    font-family: var(--font-heading);
     margin-inline-start: 0.25em;
   }
 
@@ -642,6 +660,7 @@
   }
 
   :not(pre) > code {
+    font-size: 0.8em;
     padding: 1px 4px;
     border-radius: var(--radius);
     background: var(--code-bg);

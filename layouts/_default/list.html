@@ -7,7 +7,7 @@
           Filter:
           {{ .Title }}
           <span class="sep">//</span>
-          <a href="{{ "blog" | relURL }}">Remove</a>
+          <a href="{{ `blog` | relURL }}">Remove</a>
         </p>
       {{ else }}
         <h1>{{ .Title }}</h1>
@@ -24,7 +24,7 @@
           {{ end }}
         {{ end }}
         {{ if $visiblePages }}
-          <h3 class="blog-posts-year">{{ .Key }}</h3>
+          <h2 class="blog-posts-year">{{ .Key }}</h2>
           <ul class="blog-posts">
             {{ range $visiblePages }}
               {{ $isPublished := eq (.Params.isPublished | default true) true }}
@@ -34,7 +34,7 @@
                     [DRAFT]
                   {{ end }}{{ .Title }}
                 </a>
-                <time datetime="{{ .Date.Format "2006-01-02" }}">
+                <time datetime="{{ .Date.Format `2006-01-02` }}">
                   {{ .Date.Format "Jan 2" }}
                 </time>
               </li>

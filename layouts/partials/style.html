@@ -43,7 +43,7 @@
     font-style: normal;
     font-weight: 400 600;
     font-display: swap;
-    src: url("/fonts/JetBrainsMono-Regular.woff2") format("woff2");
+    src: url('{{ "fonts/JetBrainsMono-Regular.woff2" | relURL }}') format("woff2");
   }
 
   @font-face {
@@ -77,7 +77,6 @@
     --font-main: "Newsreader", Georgia, serif;
     --font-heading: "Allo", system-ui, sans-serif;
     --font-title: var(--font-heading);
-    --font-post-title-size: 1.125rem;
     --title-letter-spacing: normal;
     --font-mono: "Departure Mono", monospace;
     --font-code: "JetBrains Mono", monospace;
@@ -99,7 +98,6 @@
       var(--bg-color)
     );
     --border: color-mix(in oklch, var(--bg-color) 82%, var(--text-color));
-    --divider-image: linear-gradient(90deg, var(--border) 40%, transparent);
     --code-bg: color-mix(in oklch, var(--link-color) 12%, var(--bg-color));
   }
 
@@ -236,16 +234,12 @@
     color: var(--link-color);
   }
 
-  a[href^="http"]::after {
+  a[href^="http"]:not(.no-arrow)::after {
     content: "\2197";
+    content: "\2197" / ""; /* Decorative; don't add the arrow to link names. */
     font-family: var(--font-mono);
     font-size: 0.75em;
     margin-inline-start: 0.25em;
-  }
-
-  /* Suppress arrow on links that opt out (e.g. site title, logos) */
-  a.no-arrow[href^="http"]::after {
-    content: none;
   }
 
   .markdown-content :is(p, li, blockquote, figcaption, td, th, dd) {
@@ -310,7 +304,7 @@
     font-size: inherit;
   }
 
-  /* Dim inline separator (the "//" between metadata segments) */
+  /* Dim the "//" separators in navigation and metadata. */
   .sep {
     color: color-mix(in oklch, var(--text-color) 35%, var(--bg-color));
   }
@@ -347,7 +341,6 @@
   }
 
   nav a {
-    margin-right: 8px;
     color: var(--muted-text-color);
   }
 
@@ -365,14 +358,11 @@
     font-size: var(--font-label);
     padding-block: 1.375rem 1rem;
     border-block-end: 1px solid var(--border);
-    border-image: var(--divider-image) 1;
   }
 
   .site-title {
     color: var(--text-color);
     font-family: var(--font-mono);
-    font-weight: 600;
-    font-synthesis: none;
     letter-spacing: 0.15em;
     line-height: 1.25;
     text-transform: uppercase;
@@ -387,77 +377,20 @@
     margin-inline-end: 0.4em;
   }
 
-  .site-nav {
+  .site-nav,
+  .site-nav-item {
     display: flex;
-    flex-wrap: wrap;
     align-items: center;
     gap: 0.35rem var(--header-item-gap);
   }
 
-  .site-nav a {
-    margin: 0;
+  .site-nav {
+    flex-wrap: wrap;
   }
 
   @media (max-width: 360px) {
     .site-title {
       letter-spacing: 0.1em;
-    }
-  }
-
-  /* ===== Lit Surface ===== */
-  /* Beveled gradient border with an accent on hover. */
-  .lit-surface {
-    position: relative;
-  }
-
-  .lit-surface::before,
-  .lit-surface::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    border-radius: inherit;
-    padding: 1px;
-    -webkit-mask:
-      linear-gradient(#000 0 0) content-box,
-      linear-gradient(#000 0 0);
-    mask:
-      linear-gradient(#000 0 0) content-box,
-      linear-gradient(#000 0 0);
-    -webkit-mask-composite: xor;
-    mask-composite: exclude;
-    pointer-events: none;
-  }
-
-  /* Base bevel ring */
-  .lit-surface::before {
-    background: linear-gradient(
-      135deg,
-      color-mix(in oklch, var(--text-color) 25%, transparent),
-      color-mix(in oklch, var(--text-color) 8%, transparent) 40%,
-      color-mix(in oklch, var(--text-color) 12%, transparent) 100%
-    );
-  }
-
-  /* Accent ring — faded in on hover (gradient interpolation is unreliable,
-     so we stack and crossfade). */
-  .lit-surface::after {
-    background: linear-gradient(
-      135deg,
-      color-mix(in oklch, var(--link-color) 70%, transparent),
-      color-mix(in oklch, var(--link-color) 40%, transparent) 40%,
-      color-mix(in oklch, var(--link-color) 55%, transparent) 100%
-    );
-    opacity: 0;
-    transition: opacity 0.4s cubic-bezier(0.2, 0, 0, 1);
-  }
-
-  .lit-surface:hover::after {
-    opacity: 1;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .lit-surface::after {
-      transition: none;
     }
   }
 
@@ -565,7 +498,7 @@
     background: var(--surface-color);
     padding: 2px 6px;
     margin: 0 2px;
-    font-size: calc(var(--font-scale) * 0.95);
+    font-size: 0.95em;
     border: 1px solid var(--link-color);
     border-radius: var(--radius);
     display: inline-block;
@@ -641,17 +574,22 @@
   }
 
   /* ===== Layout Components ===== */
+  .site-header,
+  .site-footer,
+  .blog-posts > li {
+    border-image: linear-gradient(90deg, var(--border) 40%, transparent) 1;
+  }
+
   .post-navigator {
     display: flex;
     gap: 1rem;
     font-size: var(--font-small);
   }
 
-  footer {
+  .site-footer {
     margin-block-start: var(--page-gap);
     padding-block: 1rem;
     border-block-start: 1px solid var(--border);
-    border-image: var(--divider-image) 1;
     font-family: var(--font-mono);
     font-size: var(--font-label);
     text-transform: uppercase;
@@ -659,28 +597,38 @@
     color: var(--muted-text-color);
   }
 
-  footer p {
+  .site-footer p {
     margin: 0;
   }
 
-  footer a {
+  .site-footer a {
     color: var(--muted-text-color);
   }
 
-  footer a:hover {
+  .site-footer a:hover {
     color: var(--text-color);
   }
 
-  footer .commit-hash,
-  footer .version {
+  .site-footer :is(.commit-hash, .version) {
     text-transform: lowercase;
     letter-spacing: 0;
   }
 
+  /* ===== Post Preview Titles ===== */
+  .latest-post-title,
+  .blog-posts > li > a {
+    font-family: var(--font-title);
+    font-size: 1.125rem;
+    font-variation-settings: "ROND" 35;
+    font-weight: 600;
+    letter-spacing: var(--title-letter-spacing);
+  }
+
   /* ===== Latest Post Card (home page) ===== */
   .latest-post {
+    position: relative;
     display: block;
-    margin-block: var(--space) 2rem;
+    margin-block-start: var(--space);
     padding: 1.5rem;
     border-radius: var(--radius-card);
     color: var(--text-color);
@@ -691,27 +639,56 @@
     text-decoration: none;
   }
 
-  .latest-post-meta {
-    margin: 0;
-    font-family: var(--font-mono);
-    font-size: var(--font-label);
-    color: var(--muted-text-color);
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
+  /* Stack two border gradients so only the accent opacity animates. */
+  .latest-post::before,
+  .latest-post::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    -webkit-mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
   }
 
-  .latest-post-meta time {
-    font-size: inherit;
-    text-transform: inherit;
-    letter-spacing: inherit;
+  .latest-post::before {
+    background: linear-gradient(
+      135deg,
+      color-mix(in oklch, var(--text-color) 25%, transparent),
+      color-mix(in oklch, var(--text-color) 8%, transparent) 40%,
+      color-mix(in oklch, var(--text-color) 12%, transparent) 100%
+    );
+  }
+
+  .latest-post::after {
+    background: linear-gradient(
+      135deg,
+      color-mix(in oklch, var(--link-color) 70%, transparent),
+      color-mix(in oklch, var(--link-color) 40%, transparent) 40%,
+      color-mix(in oklch, var(--link-color) 55%, transparent) 100%
+    );
+    opacity: 0;
+  }
+
+  .latest-post:is(:hover, :focus-visible)::after {
+    opacity: 1;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .latest-post::after {
+      transition: opacity 0.4s cubic-bezier(0.2, 0, 0, 1);
+    }
   }
 
   .latest-post-title {
     margin: 0 0 0.5rem;
-    font-family: var(--font-title);
-    font-size: var(--font-post-title-size);
-    font-weight: 600;
-    letter-spacing: var(--title-letter-spacing);
   }
 
   .latest-post-excerpt {
@@ -740,6 +717,8 @@
   /* ===== Blog Post List ===== */
   .blog-posts-year {
     font-family: var(--font-mono);
+    font-size: 1rem;
+    font-weight: 400;
     color: var(--muted-text-color);
   }
 
@@ -749,36 +728,25 @@
     margin-inline: 0;
     padding: 0;
 
-    & li {
+    & > li {
       display: flex;
       justify-content: space-between;
       align-items: baseline;
       gap: 1rem;
       padding-block: 1rem;
       border-block-end: 1px solid var(--border);
-      border-image: var(--divider-image) 1;
 
-      & a {
+      & > a {
         color: var(--text-color);
         text-decoration: none;
         flex: 1 1 auto;
-        font-family: var(--font-title);
-        font-size: var(--font-post-title-size);
-        font-variation-settings: "ROND" 35;
-        font-weight: 600;
-        letter-spacing: var(--title-letter-spacing);
+
+        &:hover {
+          color: var(--link-color);
+        }
       }
 
-      & a:visited {
-        color: var(--text-color);
-      }
-
-      & a:hover {
-        color: var(--link-color);
-        text-decoration: none;
-      }
-
-      & time {
+      & > time {
         flex: 0 0 auto;
         white-space: nowrap;
       }
@@ -838,6 +806,7 @@
       }
 
       & a {
+        margin-inline-end: 8px;
         color: var(--text-color);
         text-decoration: none;
 

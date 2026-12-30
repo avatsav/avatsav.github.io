@@ -24,7 +24,7 @@
           {{ end }}
         {{ end }}
         {{ if $visiblePages }}
-          <h3>{{ .Key }}</h3>
+          <h3 class="blog-posts-year">{{ .Key }}</h3>
           <ul class="blog-posts">
             {{ range $visiblePages }}
               {{ $isPublished := eq (.Params.isPublished | default true) true }}

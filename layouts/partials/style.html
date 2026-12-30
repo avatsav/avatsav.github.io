@@ -67,6 +67,8 @@
     /* Layout */
     --width: 680px;
     --page-gutter: clamp(20px, 5vw, 4rem);
+    --page-offset: clamp(0rem, 6vw - 3rem, 2.25rem);
+    --page-gap: 5rem;
     --space: 1.5rem;
     --radius: 5px;
     --radius-card: 10px;
@@ -75,6 +77,7 @@
     --font-main: "Newsreader", Georgia, serif;
     --font-heading: "Allo", system-ui, sans-serif;
     --font-title: var(--font-heading);
+    --font-post-title-size: 1.125rem;
     --title-letter-spacing: normal;
     --font-mono: "Departure Mono", monospace;
     --font-code: "JetBrains Mono", monospace;
@@ -96,6 +99,7 @@
       var(--bg-color)
     );
     --border: color-mix(in oklch, var(--bg-color) 82%, var(--text-color));
+    --divider-image: linear-gradient(90deg, var(--border) 40%, transparent);
     --code-bg: color-mix(in oklch, var(--link-color) 12%, var(--bg-color));
   }
 
@@ -132,7 +136,7 @@
     line-height: 1.6;
     color: var(--text-color);
     margin-block: 0;
-    margin-inline: 0 auto;
+    margin-inline: var(--page-offset) auto;
     padding-inline: var(--page-gutter);
     max-width: calc(var(--width) + 2 * var(--page-gutter));
     min-height: 100vh;
@@ -145,7 +149,7 @@
 
   main {
     line-height: 1.6;
-    padding-block-start: 3rem;
+    padding-block-start: var(--page-gap);
     flex: 1;
   }
 
@@ -232,10 +236,10 @@
     color: var(--link-color);
   }
 
-  /* Use Allo's native U+2197 glyph for external links. */
   a[href^="http"]::after {
     content: "\2197";
-    font-family: var(--font-heading);
+    font-family: var(--font-mono);
+    font-size: 0.75em;
     margin-inline-start: 0.25em;
   }
 
@@ -285,6 +289,10 @@
   /* Reset filter's default margin when inside a hero (gap handles spacing) */
   .page-hero .filter {
     margin: 0;
+  }
+
+  .kaomoji {
+    font-family: var(--font-mono);
   }
 
   .post-date {
@@ -349,11 +357,14 @@
 
   /* ===== Header Layout ===== */
   .site-header {
+    --header-item-gap: clamp(0.375rem, 1.5vw, 0.75rem);
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 0.5rem 1rem;
-    padding-block: 1.375rem 0.375rem;
+    gap: 0.5rem var(--header-item-gap);
+    padding-block: 1.375rem 1rem;
+    border-block-end: 1px solid var(--border);
+    border-image: var(--divider-image) 1;
   }
 
   .site-title {
@@ -376,36 +387,11 @@
     margin-inline-end: 0.4em;
   }
 
-  .site-title-cursor {
-    color: var(--link-color);
-    margin-inline-start: 0.15em;
-  }
-
-  @media (prefers-reduced-motion: no-preference) {
-    .site-title-cursor {
-      animation: cursor-blink 1.2s linear infinite;
-    }
-  }
-
-  @keyframes cursor-blink {
-    0%,
-    55% {
-      opacity: 1;
-    }
-    72% {
-      opacity: 0.4;
-    }
-    88%,
-    100% {
-      opacity: 0;
-    }
-  }
-
   .site-nav {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 0.35rem 1.5rem;
+    gap: 0.35rem var(--header-item-gap);
     font-size: 0.9rem;
   }
 
@@ -413,22 +399,7 @@
     margin: 0;
   }
 
-  @media (max-width: 420px) {
-    .site-header {
-      column-gap: 0.75rem;
-    }
-
-    .site-nav {
-      column-gap: 1rem;
-    }
-  }
-
   @media (max-width: 360px) {
-    .site-header,
-    .site-nav {
-      column-gap: 0.5rem;
-    }
-
     .site-title,
     .site-nav {
       font-size: 0.8rem;
@@ -440,14 +411,9 @@
   }
 
   /* ===== Lit Surface ===== */
-  /* Glass surface with a beveled gradient ring and a subtle glow on hover. */
+  /* Beveled gradient border with an accent on hover. */
   .lit-surface {
     position: relative;
-    box-shadow:
-      0 12px 32px -10px rgba(0, 0, 0, 0.55),
-      0 4px 12px -6px rgba(0, 0, 0, 0.35),
-      inset 0 1px 0 rgba(255, 255, 255, 0.1);
-    transition: box-shadow 0.4s cubic-bezier(0.2, 0, 0, 1);
   }
 
   .lit-surface::before,
@@ -495,17 +461,7 @@
     opacity: 1;
   }
 
-  /* Subtle periwinkle wash from the lit ring on hover */
-  .lit-surface:hover {
-    box-shadow:
-      0 12px 32px -10px rgba(0, 0, 0, 0.55),
-      0 4px 12px -6px rgba(0, 0, 0, 0.35),
-      inset 0 1px 0 rgba(255, 255, 255, 0.1),
-      inset 0 0 18px -2px color-mix(in oklch, var(--link-color) 22%, transparent);
-  }
-
   @media (prefers-reduced-motion: reduce) {
-    .lit-surface,
     .lit-surface::after {
       transition: none;
     }
@@ -698,8 +654,10 @@
   }
 
   footer {
-    margin-block-start: 4rem;
+    margin-block-start: var(--page-gap);
     padding-block: 1rem;
+    border-block-start: 1px solid var(--border);
+    border-image: var(--divider-image) 1;
     font-family: var(--font-mono);
     font-size: var(--font-label);
     text-transform: uppercase;
@@ -757,8 +715,8 @@
   .latest-post-title {
     margin: 0 0 0.5rem;
     font-family: var(--font-title);
-    font-size: 1.25rem;
-    font-weight: 400;
+    font-size: var(--font-post-title-size);
+    font-weight: 600;
     letter-spacing: var(--title-letter-spacing);
   }
 
@@ -786,6 +744,11 @@
   }
 
   /* ===== Blog Post List ===== */
+  .blog-posts-year {
+    font-family: var(--font-mono);
+    color: var(--muted-text-color);
+  }
+
   ul.blog-posts {
     list-style-type: none;
     margin-block: var(--space) 2rem;
@@ -799,14 +762,16 @@
       gap: 1rem;
       padding-block: 1rem;
       border-block-end: 1px solid var(--border);
+      border-image: var(--divider-image) 1;
 
       & a {
         color: var(--text-color);
         text-decoration: none;
         flex: 1 1 auto;
         font-family: var(--font-title);
+        font-size: var(--font-post-title-size);
         font-variation-settings: "ROND" 35;
-        font-weight: 400;
+        font-weight: 600;
         letter-spacing: var(--title-letter-spacing);
       }
 

@@ -10,8 +10,7 @@ import {
 } from "node:fs";
 import matter from "gray-matter";
 import toml from "toml";
-import { join, basename, dirname } from "node:path";
-import { createRequire } from "node:module";
+import { join, basename } from "node:path";
 
 const matterOptions = {
   engines: { toml: toml.parse.bind(toml) },
@@ -19,20 +18,11 @@ const matterOptions = {
   delimiters: "+++",
 };
 
-const require = createRequire(import.meta.url);
 const ROOT = join(import.meta.dirname, "..");
 const CONTENT_DIR = join(ROOT, "avatsav", "content", "blog");
 const OUTPUT_DIR = join(ROOT, "avatsav", "static", "og");
 const WIDTH = 1200;
 const HEIGHT = 630;
-
-// Load Inter 600 weight (WOFF format, supported by satori)
-const fontsourceDir = dirname(
-  require.resolve("@fontsource/inter/package.json"),
-);
-const fontData = readFileSync(
-  join(fontsourceDir, "files", "inter-latin-600-normal.woff"),
-);
 
 // FNV-1a 32-bit hash
 function fnv32a(str) {
@@ -135,9 +125,7 @@ async function main() {
     const svg = await satori(template, {
       width: WIDTH,
       height: HEIGHT,
-      fonts: [
-        { name: "Inter", data: fontData, weight: 600, style: "normal" },
-      ],
+      fonts: [],
     });
 
     // Rasterize SVG to PNG

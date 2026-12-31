@@ -20,11 +20,21 @@
   }
 
   @font-face {
-    font-family: "Allo";
+    font-family: "Inter";
     font-style: normal;
     font-weight: 100 900;
     font-display: swap;
-    src: url('{{ "fonts/allo/allo-variable.woff2" | relURL }}') format("woff2");
+    src: url('{{ "fonts/inter/inter-latin-standard-normal.woff2" | relURL }}')
+      format("woff2");
+  }
+
+  @font-face {
+    font-family: "Inter";
+    font-style: italic;
+    font-weight: 100 900;
+    font-display: swap;
+    src: url('{{ "fonts/inter/inter-latin-standard-italic.woff2" | relURL }}')
+      format("woff2");
   }
 
   @font-face {
@@ -44,22 +54,6 @@
     src: url('{{ "fonts/JetBrainsMono-Regular.woff2" | relURL }}') format("woff2");
   }
 
-  @font-face {
-    font-family: "Allo";
-    font-style: italic;
-    font-weight: 400;
-    font-display: swap;
-    src: url('{{ "fonts/allo/allo-oblique.woff2" | relURL }}') format("woff2");
-  }
-
-  @font-face {
-    font-family: "Allo";
-    font-style: italic;
-    font-weight: 600;
-    font-display: swap;
-    src: url('{{ "fonts/allo/allo-semi-bold-oblique.woff2" | relURL }}') format("woff2");
-  }
-
   /* ===== CSS Variables ===== */
   :root {
     /* Layout */
@@ -73,7 +67,7 @@
 
     /* Typography */
     --font-main: "Lora", Georgia, serif;
-    --font-heading: "Allo", system-ui, sans-serif;
+    --font-heading: "Inter", system-ui, sans-serif;
     --font-title: var(--font-heading);
     --title-letter-spacing: normal;
     --font-mono: "Departure Mono", monospace;
@@ -158,7 +152,6 @@
   h5,
   h6 {
     font-family: var(--font-heading);
-    font-variation-settings: "ROND" 35;
     font-synthesis: none;
     color: var(--text-color);
     margin-block: 2rem 0.75rem;
@@ -617,7 +610,6 @@
   .blog-posts > li > a {
     font-family: var(--font-title);
     font-size: 1.125rem;
-    font-variation-settings: "ROND" 35;
     font-weight: 600;
     letter-spacing: var(--title-letter-spacing);
   }

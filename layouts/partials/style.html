@@ -4,21 +4,19 @@
 <style>
   /* ===== Self-hosted Fonts ===== */
   @font-face {
-    font-family: "Newsreader";
+    font-family: "Lora";
     font-style: normal;
-    font-weight: 200 800;
+    font-weight: 400 700;
     font-display: swap;
-    src: url('{{ "fonts/newsreader/newsreader-latin-standard-normal.woff2" | relURL }}')
-      format("woff2");
+    src: url('{{ "fonts/lora/lora-latin-wght-normal.woff2" | relURL }}') format("woff2");
   }
 
   @font-face {
-    font-family: "Newsreader";
+    font-family: "Lora";
     font-style: italic;
-    font-weight: 200 800;
+    font-weight: 400 700;
     font-display: swap;
-    src: url('{{ "fonts/newsreader/newsreader-latin-standard-italic.woff2" | relURL }}')
-      format("woff2");
+    src: url('{{ "fonts/lora/lora-latin-wght-italic.woff2" | relURL }}') format("woff2");
   }
 
   @font-face {
@@ -74,13 +72,14 @@
     --radius-card: 10px;
 
     /* Typography */
-    --font-main: "Newsreader", Georgia, serif;
+    --font-main: "Lora", Georgia, serif;
     --font-heading: "Allo", system-ui, sans-serif;
     --font-title: var(--font-heading);
     --title-letter-spacing: normal;
     --font-mono: "Departure Mono", monospace;
     --font-code: "JetBrains Mono", monospace;
-    --font-scale: 1.125em;
+    /* Body text scales from 16px at 390px to 17px at 1920px. */
+    --font-scale: clamp(1rem, 1rem + (100vw - 390px) / 1530, 1.0625rem);
     --font-small: 0.9rem;
     --font-label: 0.75rem;
 
@@ -146,7 +145,7 @@
   }
 
   main {
-    line-height: 1.6;
+    line-height: 1.53;
     padding-block-start: var(--page-gap);
     flex: 1;
   }
@@ -244,7 +243,6 @@
 
   .markdown-content :is(p, li, blockquote, figcaption, td, th, dd) {
     font-family: var(--font-main);
-    line-height: 1.7;
     text-wrap: pretty;
   }
 
@@ -455,7 +453,7 @@
   }
 
   :not(pre) > code {
-    font-size: 0.8em;
+    font-size: 0.9em;
     padding: 1px 4px;
     border-radius: var(--radius);
     background: var(--code-bg);

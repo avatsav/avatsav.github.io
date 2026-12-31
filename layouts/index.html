@@ -11,7 +11,7 @@
       <a class="latest-post" href="{{ .RelPermalink }}">
         <h3 class="latest-post-title">{{ .Title }}</h3>
         <p class="latest-post-excerpt">
-          {{ with .Params.description }}
+          {{ with .Description }}
             {{ . }}
           {{ else }}
             {{ .Summary | plainify }}

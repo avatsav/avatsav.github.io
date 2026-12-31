@@ -9,18 +9,16 @@
     {{- if eq $isPublished false }}
       {{- $shouldInclude = false }}
     {{- end }}
-  {{- else if .IsNode }}
-    {{- if eq .Kind "term" }}
-      {{- $hasPublished := false }}
-      {{- range .Pages }}
-        {{- $isPublished := .Params.isPublished | default .Params.ispublished | default true }}
-        {{- if ne $isPublished false }}
-          {{- $hasPublished = true }}
-        {{- end }}
+  {{- else if eq .Kind "term" }}
+    {{- $hasPublished := false }}
+    {{- range .Pages }}
+      {{- $isPublished := .Params.isPublished | default .Params.ispublished | default true }}
+      {{- if ne $isPublished false }}
+        {{- $hasPublished = true }}
       {{- end }}
-      {{- if not $hasPublished }}
-        {{- $shouldInclude = false }}
-      {{- end }}
+    {{- end }}
+    {{- if not $hasPublished }}
+      {{- $shouldInclude = false }}
     {{- end }}
   {{- end }}
   {{- if $shouldInclude }}

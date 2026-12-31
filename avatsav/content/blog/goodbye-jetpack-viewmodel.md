@@ -9,7 +9,7 @@ tags = [
 ]
 +++
 
-Compose `1.10` introduced the new `retain` API that has a different lifecycle than `remember` and `rememberSaveable`. I recommend reading these excellent series of blog posts on it:
+Compose 1.10 introduced the new `retain` API that has a different lifecycle than `remember` and `rememberSaveable`. I recommend reading these excellent series of blog posts on it:
 
 - [Previewing retain{} API: A New Way to Persist State in Jetpack Compose](https://proandroiddev.com/exploring-retain-api-a-new-way-to-persist-state-in-jetpack-compose-bfb2fe2eae43)
 - [Previewing RetainedEffect: A New Side Effect to Bridge Between Composition and Retention Lifecycles](https://skydoves.medium.com/previewing-retainedeffect-a-new-side-effect-to-bridge-between-composition-and-retention-lifecycles-685b9e543de7)

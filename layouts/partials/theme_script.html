@@ -54,7 +54,7 @@
     function connectToggle() {
       if (toggle) return;
       const button = document.querySelector("#theme-toggle");
-      if (!button?.querySelector(".theme-icon-moon path")) return;
+      if (!button?.querySelector(".theme-icon")?.childElementCount) return;
       observer.disconnect();
       toggle = button;
       syncPreference();

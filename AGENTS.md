@@ -1,6 +1,6 @@
 # Agent Guidelines for hugo-bearblog
 
-Hugo static site theme with a personal blog in `avatsav/`. Theme uses Go templates, content in Markdown with TOML frontmatter. No CSS files (inline styles only), no JavaScript.
+Hugo static site theme with a personal blog in `avatsav/`. Use Go templates, Markdown with TOML frontmatter, and inline styles. The only client-side JavaScript is the theme preference and toggle in `layouts/partials/theme_script.html`; load it before the styles to prevent a theme flash.
 
 ## Commands
 

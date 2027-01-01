@@ -3,3 +3,29 @@
   {{- .Site.Title -}}
 </a>
 <nav class="site-nav" aria-label="Main">{{- partial "nav.html" . -}}</nav>
+<span class="theme-switch">
+  <span class="sep" aria-hidden="true">//</span>
+  <button
+    id="theme-toggle"
+    class="theme-toggle"
+    type="button"
+    aria-label="Dark mode"
+    aria-pressed="false"
+    disabled
+  >
+    <svg
+      class="theme-icon"
+      width="12"
+      height="12"
+      viewBox="0 0 12 12"
+      fill="currentColor"
+      shape-rendering="crispEdges"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <path fill-rule="evenodd" d="M1 1h10v10H1zM2 2h8v8H2z" />
+      <path class="theme-icon-light" d="M2 2h4v8H2z" />
+      <path class="theme-icon-dark" d="M6 2h4v8H6z" />
+    </svg>
+  </button>
+</span>

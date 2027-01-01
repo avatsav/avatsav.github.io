@@ -1,0 +1,87 @@
+<script>
+  (() => {
+    const root = document.documentElement;
+    const scheme = document.querySelector('meta[name="color-scheme"]');
+    const systemScheme = scheme.content;
+    const prefersLight = matchMedia("(prefers-color-scheme: light)");
+    const storageKey = "avatsav-theme";
+
+    function readTheme() {
+      try {
+        return localStorage.getItem(storageKey);
+      } catch {
+        return undefined;
+      }
+    }
+
+    function setTheme(theme) {
+      if (theme === "light" || theme === "dark") {
+        root.dataset.theme = theme;
+        scheme.content = theme;
+      } else {
+        delete root.dataset.theme;
+        scheme.content = systemScheme;
+      }
+    }
+
+    function currentTheme() {
+      return root.dataset.theme ?? (prefersLight.matches ? "light" : "dark");
+    }
+
+    // Run before the stylesheet, so an explicit preference never paints as the system theme first.
+    setTheme(readTheme());
+
+    let toggle;
+
+    function updateToggle() {
+      toggle?.setAttribute("aria-pressed", String(currentTheme() === "dark"));
+    }
+
+    function syncPreference() {
+      const theme = readTheme();
+      if (theme !== undefined) setTheme(theme);
+      updateToggle();
+    }
+
+    prefersLight.addEventListener("change", updateToggle);
+    window.addEventListener("storage", (event) => {
+      if (event.key === storageKey || event.key === null) syncPreference();
+    });
+    window.addEventListener("pageshow", (event) => {
+      if (event.persisted) syncPreference();
+    });
+
+    function connectToggle() {
+      if (toggle) return;
+      const button = document.querySelector("#theme-toggle");
+      if (!button?.querySelector(".theme-icon")?.childElementCount) return;
+      observer.disconnect();
+      toggle = button;
+      syncPreference();
+      toggle.addEventListener("click", () => {
+        const theme = currentTheme() === "dark" ? "light" : "dark";
+        setTheme(theme);
+        updateToggle();
+        try {
+          localStorage.setItem(storageKey, theme);
+        } catch {
+          // With storage blocked, the choice still works on this page.
+        }
+      });
+      toggle.disabled = false;
+      toggle.closest(".theme-switch").setAttribute("data-ready", "");
+    }
+
+    // Bind as soon as the header arrives, even if the rest of the page is still loading.
+    const observer = new MutationObserver(connectToggle);
+    observer.observe(root, { childList: true, subtree: true });
+    document.addEventListener(
+      "DOMContentLoaded",
+      () => {
+        connectToggle();
+        observer.disconnect();
+      },
+      { once: true },
+    );
+  })();
+</script>

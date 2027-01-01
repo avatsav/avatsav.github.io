@@ -77,21 +77,59 @@
     --font-small: 0.9rem;
     --font-label: 0.75rem;
 
-    /* Base Palette */
+    /* Black Slate, also used inside code blocks in light mode. */
+    --black-slate-bg: {{ $bg }};
+    --black-slate-link: {{ $link }};
+    --soft-slate-bg: #f6f7fa;
+    --soft-slate-text: #1a1d27;
+    --soft-slate-link: #3e51a6;
     color-scheme: dark;
-    --bg-color: {{ $bg }};
+    --bg-color: var(--black-slate-bg);
     --text-color: {{ $text }};
-    --link-color: {{ $link }};
+    --link-color: var(--black-slate-link);
 
     /* Computed Colors */
-    --surface-color: color-mix(in oklch, var(--link-color) 15%, transparent);
     --muted-text-color: color-mix(
       in oklch,
       var(--text-color) 72%,
       var(--bg-color)
     );
     --border: color-mix(in oklch, var(--bg-color) 82%, var(--text-color));
-    --code-bg: color-mix(in oklch, var(--link-color) 12%, var(--bg-color));
+  }
+
+  :root[data-theme="light"] {
+    color-scheme: light;
+    --bg-color: var(--soft-slate-bg);
+    --text-color: var(--soft-slate-text);
+    --link-color: var(--soft-slate-link);
+  }
+
+  @media (prefers-color-scheme: light) {
+    :root:not([data-theme]) {
+      color-scheme: light;
+      --bg-color: var(--soft-slate-bg);
+      --text-color: var(--soft-slate-text);
+      --link-color: var(--soft-slate-link);
+    }
+  }
+
+  .chroma {
+    color-scheme: dark;
+    --bg-color: var(--black-slate-bg);
+    --link-color: var(--black-slate-link);
+  }
+
+  :root,
+  .chroma {
+    --code-bg: var(--bg-color);
+  }
+
+  @supports (color: color-mix(in oklch, black, white)) {
+    :root,
+    .chroma {
+      --surface-color: color-mix(in oklch, var(--link-color) 15%, transparent);
+      --code-bg: color-mix(in oklch, var(--link-color) 12%, var(--bg-color));
+    }
   }
 
   /* ===== Base Styles ===== */
@@ -311,16 +349,14 @@
     color: var(--link-color);
     cursor: pointer;
     text-decoration: none;
-    transition:
-      background-color 0.15s ease,
-      color 0.15s ease;
   }
 
   a:hover {
     text-decoration: underline;
   }
 
-  nav {
+  nav,
+  .theme-switch {
     font-family: var(--font-mono);
     font-size: var(--font-label);
     text-transform: uppercase;
@@ -365,7 +401,8 @@
   }
 
   .site-nav,
-  .site-nav-item {
+  .site-nav-item,
+  .theme-switch {
     display: flex;
     align-items: center;
     gap: 0.35rem var(--header-item-gap);
@@ -375,9 +412,44 @@
     flex-wrap: wrap;
   }
 
-  @media (max-width: 360px) {
+  .theme-switch:not([data-ready]) {
+    visibility: hidden;
+  }
+
+  .theme-toggle {
+    appearance: none;
+    flex: none;
+    display: grid;
+    place-items: center start;
+    inline-size: 1.75rem;
+    block-size: 1.75rem;
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius);
+    background: transparent;
+    color: var(--muted-text-color);
+  }
+
+  .theme-toggle:is(:hover, :focus-visible) {
+    color: var(--text-color);
+  }
+
+  .theme-toggle[aria-pressed="true"] .theme-icon-moon,
+  .theme-toggle[aria-pressed="false"] .theme-icon-sun {
+    display: none;
+  }
+
+  @media (max-width: 370px) {
+    .site-header {
+      --header-item-gap: 0.1875rem;
+    }
+
     .site-title {
-      letter-spacing: 0.1em;
+      letter-spacing: normal;
+    }
+
+    .theme-toggle {
+      inline-size: 1.5rem;
     }
   }
 

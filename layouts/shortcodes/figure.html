@@ -5,30 +5,41 @@
 
 {{- $img := resources.Get $src -}}
 {{- if $img -}}
-  {{- $img720 := $img.Resize "720x webp" -}}
-  {{- $img900 := $img.Resize "900x webp" -}}
-  {{- $img1200 := $img.Resize "1200x webp" -}}
-  {{- $img1440 := $img.Resize "1440x webp" -}}
+  {{- $fallbackWidth := 720 -}}
+  {{- if lt $img.Width $fallbackWidth -}}
+    {{- $fallbackWidth = $img.Width -}}
+  {{- end -}}
+  {{- $fallback := $img.Resize (printf "%dx webp" $fallbackWidth) -}}
+  {{- $srcset := slice -}}
+  {{- range slice 360 480 720 900 1200 1440 -}}
+    {{- $width := . -}}
+    {{- if gt $width $img.Width -}}
+      {{- $width = $img.Width -}}
+    {{- end -}}
+    {{- $variant := $img.Resize (printf "%dx webp" $width) -}}
+    {{- $srcset = $srcset | append (printf "%s %dw" $variant.RelPermalink $variant.Width) -}}
+    {{- if eq $width $img.Width -}}
+      {{- break -}}
+    {{- end -}}
+  {{- end -}}
+  {{- $loading := "lazy" -}}
+  {{- $fetchPriority := "auto" -}}
+  {{- if eq $priority "high" -}}
+    {{- $loading = "eager" -}}
+    {{- $fetchPriority = "high" -}}
+  {{- end -}}
 
   {{/* Match sizes to the content width and horizontal gutters in style.html. */}}
   <figure>
     <img
-      src="{{ $img720.RelPermalink }}"
-      srcset="
-        {{ $img720.RelPermalink }}  720w,
-        {{ $img900.RelPermalink }}  900w,
-        {{ $img1200.RelPermalink }} 1200w,
-        {{ $img1440.RelPermalink }} 1440w
-      "
+      src="{{ $fallback.RelPermalink }}"
+      srcset="{{ delimit $srcset ", " }}"
       sizes="(max-width: 400px) calc(100vw - 40px), (max-width: 756px) 90vw, 680px"
-      width="{{ $img720.Width }}"
-      height="{{ $img720.Height }}"
+      width="{{ $fallback.Width }}"
+      height="{{ $fallback.Height }}"
       alt="{{ $alt }}"
-      {{- if eq $priority "high" }}
-        fetchpriority="high"
-      {{- else }}
-        loading="lazy"
-      {{- end }}
+      loading="{{ $loading }}"
+      fetchpriority="{{ $fetchPriority }}"
     />
     {{- with $caption -}}
       <figcaption>{{ . | markdownify }}</figcaption>

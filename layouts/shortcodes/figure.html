@@ -10,7 +10,7 @@
   {{- $img1200 := $img.Resize "1200x webp" -}}
   {{- $img1440 := $img.Resize "1440x webp" -}}
 
-
+  {{/* Match sizes to the content width and horizontal gutters in style.html. */}}
   <figure>
     <img
       src="{{ $img720.RelPermalink }}"
@@ -20,7 +20,7 @@
         {{ $img1200.RelPermalink }} 1200w,
         {{ $img1440.RelPermalink }} 1440w
       "
-      sizes="(max-width: 360px) 100vw, (max-width: 720px) 720px, 720px"
+      sizes="(max-width: 400px) calc(100vw - 40px), (max-width: 756px) 90vw, 680px"
       width="{{ $img720.Width }}"
       height="{{ $img720.Height }}"
       alt="{{ $alt }}"

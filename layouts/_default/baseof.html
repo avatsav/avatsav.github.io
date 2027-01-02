@@ -36,6 +36,9 @@
 
   <body>
     <header class="site-header">{{- partial "header.html" . -}}</header>
+    <script>
+      document.dispatchEvent(new Event("theme-toggle-ready"));
+    </script>
     <main>{{- block "main" . }}{{- end }}</main>
     <footer class="site-footer">{{- partial "footer.html" . -}}</footer>
 

@@ -51,35 +51,24 @@
       if (event.persisted) syncPreference();
     });
 
-    function connectToggle() {
-      if (toggle) return;
-      const button = document.querySelector("#theme-toggle");
-      if (!button?.querySelector(".theme-icon")?.childElementCount) return;
-      observer.disconnect();
-      toggle = button;
-      syncPreference();
-      toggle.addEventListener("click", () => {
-        const theme = currentTheme() === "dark" ? "light" : "dark";
-        setTheme(theme);
-        updateToggle();
-        try {
-          localStorage.setItem(storageKey, theme);
-        } catch {
-          // With storage blocked, the choice still works on this page.
-        }
-      });
-      toggle.disabled = false;
-      toggle.closest(".theme-switch").setAttribute("data-ready", "");
-    }
-
-    // Bind as soon as the header arrives, even if the rest of the page is still loading.
-    const observer = new MutationObserver(connectToggle);
-    observer.observe(root, { childList: true, subtree: true });
+    // The base layout signals once the header has been parsed.
     document.addEventListener(
-      "DOMContentLoaded",
+      "theme-toggle-ready",
       () => {
-        connectToggle();
-        observer.disconnect();
+        toggle = document.querySelector("#theme-toggle");
+        updateToggle();
+        toggle.addEventListener("click", () => {
+          const theme = currentTheme() === "dark" ? "light" : "dark";
+          setTheme(theme);
+          updateToggle();
+          try {
+            localStorage.setItem(storageKey, theme);
+          } catch {
+            // With storage blocked, the choice still works on this page.
+          }
+        });
+        toggle.disabled = false;
+        toggle.closest(".theme-switch").setAttribute("data-ready", "");
       },
       { once: true },
     );

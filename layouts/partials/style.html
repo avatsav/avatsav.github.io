@@ -19,16 +19,6 @@
     src: url('{{ "fonts/lora/lora-latin-wght-italic.woff2" | relURL }}') format("woff2");
   }
 
-  /* Match Georgia's text widths and line metrics to Lora while it loads. */
-  @font-face {
-    font-family: "Lora Fallback";
-    src: local("Georgia");
-    size-adjust: 105.37%;
-    ascent-override: 95.473%;
-    descent-override: 26.004%;
-    line-gap-override: 0%;
-  }
-
   /* Inter headings use weight 600; keep its variable optical sizing. */
   @font-face {
     font-family: "Inter";
@@ -78,7 +68,7 @@
     --radius-card: 10px;
 
     /* Typography */
-    --font-main: "Lora", "Lora Fallback", Georgia, serif;
+    --font-main: "Lora", serif;
     --font-heading: "Inter", system-ui, sans-serif;
     --font-title: var(--font-heading);
     --title-letter-spacing: normal;

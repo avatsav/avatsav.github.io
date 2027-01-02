@@ -51,10 +51,6 @@ pnpm run generate:og
 
 This skips posts that already have an image. To regenerate a specific post's image, delete its PNG from `avatsav/static/og/` and re-run.
 
-## Theme
-
-Based on [Hugo Bear Blog](https://github.com/janraasch/hugo-bearblog) by [Jan Raasch](https://github.com/janraasch).
-
 ## License
 
 - **Code**: [MIT License](LICENSE) - The Hugo theme and site code are licensed under the MIT License.

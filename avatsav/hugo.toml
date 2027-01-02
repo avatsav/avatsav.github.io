@@ -1,8 +1,7 @@
 # Set to the URL for your site
 baseURL = "https://avatsav.dev"
 
-# The name of this wonderful theme ;-).
-theme = 'hugo-bearblog'
+theme = "abhi-right-back"
 
 # Basic metadata configuration for your blog.
 title = "Abhi right back"
@@ -21,7 +20,7 @@ enableGitInfo = true
   url = "/index.xml"
   weight = 20
 
-# Generate "Bearblog"-like URLs !only!, see https://bearblog.dev/.
+# Keep blog posts at their existing root-level URLs.
 disableKinds = ["taxonomy"]
 ignoreErrors = ["error-disable-taxonomy"]
 [permalinks]
@@ -33,7 +32,7 @@ ignoreErrors = ["error-disable-taxonomy"]
   description = "Hi, hey, hello! 👋"
 
   # Site version shown in the footer. Bump manually on noteworthy redesigns.
-  version = "1.1"
+  version = "2"
 
   # The path to your "favicon". This should be a square (at least 32px x 32px) png-file.
   # Hint: It's good practise to also put a "favicon.ico"-file into your "static"-folder.
@@ -48,17 +47,12 @@ ignoreErrors = ["error-disable-taxonomy"]
   # Optional: Twitter handle for Twitter Cards (without @)
   # twitter = "yourhandle"
 
-  # This theme will, by default, inject a made-with-line at the bottom of the page.
-  # You can turn it off, but we would really appreciate if you don’t :-).
-  # hideMadeWithLine = true
-
   # By default, if you want to read more than one blog post you have to always go
   # back to the /blog page.
   # By enabling this feature each blog post will have at the end a navigator
   # enablePostNavigator = true
 
-# Configure markup highlighter to match "Bearblog" aesthetics, see
-# https://gohugo.io/configuration/markup/#highlight
+# Syntax highlighting
 [markup]
   [markup.highlight]
     style = 'rose-pine-moon' # https://xyproto.github.io/splash/docs/all.html
